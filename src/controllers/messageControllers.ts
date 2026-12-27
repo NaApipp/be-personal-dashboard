@@ -31,23 +31,23 @@ export const addMessage = async (req: Request, res: Response) => {
     const { email, name, message } = body;
 
     // Send Email After succes Send Mesasage
-    const data = await resend.emails.send({
-      from: "appsporto <no-reply@appsporto.my.id>",
-      to: "nabilapipp2@gmail.com",
-      subject: `Pesan baru dari ${name}`,
-      html: `
-        <h2 style="color: black; margin: 0 auto; padding-bottom: 10px; ">Anda mendapat pesan baru dari website Appsporto</h2>
-        <p style="border: 2px solid black; padding-top: 10px; padding-bottom: 10px; padding-left: 10px; padding-right: 10px; ">
-          <strong>Dari:</strong> ${name}
-        </p>
-        <p style="border: 2px solid black; padding-top: 10px; padding-bottom: 10px; padding-left: 10px; padding-right: 10px; ">
-          <strong>Email:</strong> ${email}
-        </p>
-        <p style="border: 2px solid black; padding-top: 10px; padding-bottom: 10px; padding-left: 10px; padding-right: 10px; ">
-          <strong>Pesan:</strong> ${message}
-        </p>
-      `,
-    });
+    // const data = await resend.emails.send({
+    //   from: "appsporto <no-reply@appsporto.my.id>",
+    //   to: "nabilapipp2@gmail.com",
+    //   subject: `Pesan baru dari ${name}`,
+    //   html: `
+    //     <h2 style="color: black; margin: 0 auto; padding-bottom: 10px; ">Anda mendapat pesan baru dari website Appsporto</h2>
+    //     <p style="border: 2px solid black; padding-top: 10px; padding-bottom: 10px; padding-left: 10px; padding-right: 10px; ">
+    //       <strong>Dari:</strong> ${name}
+    //     </p>
+    //     <p style="border: 2px solid black; padding-top: 10px; padding-bottom: 10px; padding-left: 10px; padding-right: 10px; ">
+    //       <strong>Email:</strong> ${email}
+    //     </p>
+    //     <p style="border: 2px solid black; padding-top: 10px; padding-bottom: 10px; padding-left: 10px; padding-right: 10px; ">
+    //       <strong>Pesan:</strong> ${message}
+    //     </p>
+    //   `,
+    // });
     // Cek Inputan User
     if (!email || !name || !message) {
       return res
